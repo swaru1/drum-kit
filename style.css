@@ -10,11 +10,13 @@ body {
  display: flex;
  align-items: center;
  justify-content: center;
+ background: radial-gradient( lightcyan, rgb(113, 112, 112));
 }
 
 .keys {
-    background-color: lightblue;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .key {
@@ -24,13 +26,14 @@ body {
     font-size: 1.5rem;
     padding: 1rem .5rem;
     transition: all 0.07s;
-    width: 100px;
+    width: fit-content;
     text-align: center;
-    color: white;
-    background: rgba(0,0,0,0.4);
+    color: rgb(12, 208, 243);
+    background: rgba(0, 0, 0, 0.599);
     text-shadow: 0 0 5px black;
     flex-shrink: 0;
     align-items: center;
+    user-select: none;
 }
 
 .playing {
@@ -45,8 +48,43 @@ kbd {
 }
 
 .sound {
-    font-size: 1.2rem;
+    display: block;
+    width: 80px;
+    font-family: system-ui;
+    font-size: 0.7em;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #ffc600;
+    color: #e7e6e5;
+}
+
+.key img {
+    height: 100px;
+    width: 100px;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (min-width: 400px) {
+
+    .keys{
+        gap: 15px;
+    }
+
+    kbd {
+        font-size: 1.2em;
+    }
+
+    .sound {
+        font-size: 0.5em;
+    }
+
+    .key {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin: 0;
+        border: 2px solid black;
+        user-select: none;
+    }
+    
 }

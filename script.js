@@ -1,25 +1,26 @@
 const keys = document.querySelectorAll(".key");
 
-
-function playSound(dets) {
-    const audio = document.querySelector(`audio[data-key="${dets.keyCode}"]`);
+function playSound(e) {
     
-    const key = document.querySelector(`.key[data-key="${dets.keyCode}"]`);
+    const keyCode = e.type === 'keydown' ? e.keyCode : this.getAttribute('data-key'); // click or keypress
+    
+    const audio = document.querySelector(`audio[data-key="${keyCode}"]`);
+    const key = document.querySelector(`.key[data-key="${keyCode}"]`);
     
     if (!audio) return;
     audio.currentTime = 0;
     audio.play();
-    key.classList.add("playing");  
+    key.classList.add("playing");
 }
 
-
 function removeTransition(e) {
-    if(e.propertyName !== 'transform') return;
-    this.classList.remove('playing') 
+    if (e.propertyName !== 'transform') return;
+    this.classList.remove('playing');
 }
 
 keys.forEach((key) => {
-    key.addEventListener("transitionend", removeTransition);
+    key.addEventListener('click', playSound);
+    key.addEventListener('transitionend', removeTransition);
 });
 
-document.addEventListener("keydown", playSound);
+document.addEventListener('keydown', playSound);
